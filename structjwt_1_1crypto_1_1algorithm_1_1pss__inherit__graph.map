@@ -1,0 +1,9 @@
+<map id="jwt::crypto::algorithm::pss" name="jwt::crypto::algorithm::pss">
+<area shape="rect" id="Node000001" title="Base class for PSS&#45;RSA family of algorithms." alt="" coords="5,83,197,111"/>
+<area shape="rect" id="Node000002" href="$structjwt_1_1crypto_1_1algorithm_1_1ps256.html" title=" " alt="" coords="245,5,406,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="162,76,253,49,248,52,164,81"/>
+<area shape="rect" id="Node000003" href="$structjwt_1_1crypto_1_1algorithm_1_1ps384.html" title=" " alt="" coords="245,75,406,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="212,94,247,96,242,98,213,100"/>
+<area shape="rect" id="Node000004" href="$structjwt_1_1crypto_1_1algorithm_1_1ps512.html" title=" " alt="" coords="245,144,406,189"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="163,113,253,143,248,144,162,119"/>
+</map>
