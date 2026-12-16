@@ -1,7 +1,7 @@
-# ![logo](https://raw.githubusercontent.com/Thalhammer/jwt-cpp/master/.github/logo.svg)
+<img src="https://raw.githubusercontent.com/Thalhammer/jwt-cpp/master/.github/logo.svg" alt="logo" width="100%">
 
 [![License Badge](https://img.shields.io/github/license/Thalhammer/jwt-cpp)](https://github.com/Thalhammer/jwt-cpp/blob/master/LICENSE)
-[![Codacy Badge](https://api.codacy.com/project/badge/Grade/5f7055e294744901991fd0a1620b231d)](https://app.codacy.com/app/Thalhammer/jwt-cpp?utm_source=github.com&utm_medium=referral&utm_content=Thalhammer/jwt-cpp&utm_campaign=Badge_Grade_Settings)
+[![Codacy Badge](https://api.codacy.com/project/badge/Grade/5f7055e294744901991fd0a1620b231d)](https://app.codacy.com/gh/Thalhammer/jwt-cpp/dashboard)
 [![Linux Badge][Linux]][Cross-Platform]
 [![MacOS Badge][MacOS]][Cross-Platform]
 [![Windows Badge][Windows]][Cross-Platform]
@@ -9,7 +9,7 @@
 
 [![Documentation Badge](https://img.shields.io/badge/Documentation-master-blue)](https://thalhammer.github.io/jwt-cpp/)
 
-[![Stars Badge](https://img.shields.io/github/stars/Thalhammer/jwt-cpp)](https://github.com/Thalhammer/jwt-cpp/stargazers)
+[![Stars Badge](https://img.shields.io/github/stars/Thalhammer/jwt-cpp?style=flat)](https://github.com/Thalhammer/jwt-cpp/stargazers)
 [![GitHub release (latest SemVer including pre-releases)](https://img.shields.io/github/v/release/Thalhammer/jwt-cpp?include_prereleases)](https://github.com/Thalhammer/jwt-cpp/releases)
 [![ConanCenter package](https://repology.org/badge/version-for-repo/conancenter/jwt-cpp.svg)](https://repology.org/project/jwt-cpp/versions)
 [![Vcpkg package](https://repology.org/badge/version-for-repo/vcpkg/jwt-cpp.svg)](https://repology.org/project/jwt-cpp/versions)
@@ -19,11 +19,15 @@
 [Windows]: https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/Thalhammer/jwt-cpp/badges/cross-platform/windows-latest/shields.json
 [Cross-Platform]: https://github.com/Thalhammer/jwt-cpp/actions?query=workflow%3A%22Cross-Platform+CI%22
 
+## Overview
+
 A header only library for creating and validating [JSON Web Tokens](https://tools.ietf.org/html/rfc7519) in C++11. For a great introduction, [read this](https://jwt.io/introduction/).
+
+The objective is to deliver a versatile and universally applicable collection of algorithms, classes, and data structures, fostering adaptability and seamless integration with other libraries that you may already be employing.
 
 ## Signature algorithms
 
-jwt-cpp supports all the algorithms defined by the specifications. The modular design allows to easily add additional algorithms without any problems. If you need any feel free to create a pull request or [open an issue](https://github.com/Thalhammer/jwt-cpp/issues/new).
+jwt-cpp comprehensively supports all algorithms specified in the standard. Its modular design facilitates the seamless [inclusion of additional algorithms](docs/signing.md#custom-signature-algorithms) without encountering any complications. Should you wish to contribute new algorithms, feel free to initiate a pull request or [open an issue](https://github.com/Thalhammer/jwt-cpp/issues/new).
 
 For completeness, here is a list of all supported algorithms:
 
@@ -34,152 +38,95 @@ For completeness, here is a list of all supported algorithms:
 | HS512 | RS512 | ES512  | PS512 |         |
 |       |       | ES256K |       |         |
 
-## SSL Compatibility
+## Getting Started
 
-In the name of flexibility and extensibility, jwt-cpp supports both [OpenSSL](https://github.com/openssl/openssl) and [LibreSSL](https://github.com/libressl-portable/portable). These are the version which are, or have been, tested:
+Installation instructions can be found [here](docs/install.md).
 
-| OpenSSL              | LibreSSL        |
-| -------------------- | --------------- |
-| ![1.0.2u][o1.0.2]    | ![3.1.5][l3.1]  |
-| ![1.1.0i][o1.1.0]    | ![3.2.5][l3.2]  |
-| ![1.1.1k][o1.1.1]    | ![3.3.3][l3.3]  |
-| ![3.0.0-beta2][o3.0] |                 |
-
-[o1.0.2]: https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/Thalhammer/jwt-cpp/badges/openssl/1.0.2u/shields.json
-[o1.1.0]: https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/Thalhammer/jwt-cpp/badges/openssl/1.1.0i/shields.json
-[o1.1.1]: https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/Thalhammer/jwt-cpp/badges/openssl/1.1.1k/shields.json
-[o3.0]: https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/Thalhammer/jwt-cpp/badges/openssl/3.0.0-beta2/shields.json
-[l3.1]: https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/Thalhammer/jwt-cpp/badges/libressl/3.1.5/shields.json
-[l3.2]: https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/Thalhammer/jwt-cpp/badges/libressl/3.2.5/shields.json
-[l3.3]: https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/Thalhammer/jwt-cpp/badges/libressl/3.3.3/shields.json
-
-## Overview
-
-There is no hard dependency on a JSON library. Instead, there's a generic `jwt::basic_claim` which is templated around type traits, which described the semantic [JSON types](https://json-schema.org/understanding-json-schema/reference/type.html) for a value, object, array, string, number, integer and boolean, as well as methods to translate between them.
-
-```cpp
-jwt::basic_claim<my_favorite_json_library_traits> claim(json::object({{"json", true},{"example", 0}}));
-```
-
-This allows for complete freedom when picking which libraries you want to use. For more information, [see below](#providing-your-own-json-traits-your-traits).
-
-In order to maintain compatibility, [picojson](https://github.com/kazuho/picojson) is still used to provide a specialized `jwt::claim` along with all helpers. Defining `JWT_DISABLE_PICOJSON` will remove this optional dependency.
-
-As for the base64 requirements of JWTs, this libary provides `base.h` with all the required implentation; However base64 implementations are very common, with varying degrees of performance. When providing your own base64 implementation, you can define `JWT_DISABLE_BASE64` to remove the jwt-cpp implementation.
-
-### Getting Started
-
-Simple example of decoding a token and printing all [claims](https://tools.ietf.org/html/rfc7519#section-4) ([try it out](https://github.com/Thalhammer/jwt-cpp/tree/master/example/print-claims.cpp)):
+A simple example is decoding a token and printing all of its [claims](https://tools.ietf.org/html/rfc7519#section-4) let's ([try it out](https://jwt.io/#debugger-io?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXUyJ9.eyJpc3MiOiJhdXRoMCIsInNhbXBsZSI6InRlc3QifQ.lQm3N2bVlqt2-1L-FsOjtR6uE-L4E9zJutMWKIe1v1M)):
 
 ```cpp
 #include <jwt-cpp/jwt.h>
 #include <iostream>
 
 int main() {
-    std::string token = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXUyJ9.eyJpc3MiOiJhdXRoMCJ9.AbIJTDMFc7yUa5MhvcP03nJPyCPzZtQcGEp-zWfOkEE";
+    std::string const token = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXUyJ9.eyJpc3MiOiJhdXRoMCIsInNhbXBsZSI6InRlc3QifQ.lQm3N2bVlqt2-1L-FsOjtR6uE-L4E9zJutMWKIe1v1M";
     auto decoded = jwt::decode(token);
 
-    for(auto& e : decoded.get_payload_claims())
-        std::cout << e.first << " = " << e.second << std::endl;
+    for(auto& e : decoded.get_payload_json())
+        std::cout << e.first << " = " << e.second << '\n';
 }
 ```
+
+You can build and run [this example](example/print-claims.cpp) locally after cloning the repository.
+Running some commands, we can see the contents of the [JWT payload](https://datatracker.ietf.org/doc/html/rfc7519#section-3)
+
+```sh
+cmake .
+cmake --build . --target print-claims
+./print-claims
+# iss = "auth0"
+# sample = "test"
+```
+
+You'll very quickly notice JWT are not encrypted but rather cryptographically signed to
+provide [non-repudiation](https://csrc.nist.gov/glossary/term/non_repudiation).
 
 In order to verify a token you first build a verifier and use it to verify a decoded token.
 
 ```cpp
 auto verifier = jwt::verify()
-    .allow_algorithm(jwt::algorithm::hs256{ "secret" })
-    .with_issuer("auth0");
+    .with_issuer("auth0")
+    .with_claim("sample", jwt::claim(std::string("test")))
+    .allow_algorithm(jwt::algorithm::hs256{"secret"});
 
 verifier.verify(decoded_token);
 ```
 
-The created verifier is stateless so you can reuse it for different tokens.
+The verifier is stateless so you can reuse it for different tokens.
 
-Creating a token (and signing) is equally as easy.
+Creating the token above (and signing it) is equally as easy.
 
 ```cpp
 auto token = jwt::create()
-    .set_issuer("auth0")
     .set_type("JWS")
+    .set_issuer("auth0")
     .set_payload_claim("sample", jwt::claim(std::string("test")))
     .sign(jwt::algorithm::hs256{"secret"});
 ```
 
-Here is a simple example of creating a token that will expire in one hour:
+If you are looking to issue or verify more unique tokens, checkout out the [examples](https://github.com/Thalhammer/jwt-cpp/tree/master/example) working with RSA public and private keys, elliptic curve tokens, and much more!
+
+### Configuration Options
+
+Building on the goal of providing flexibility.
+
+#### SSL Compatibility
+
+jwt-cpp supports [OpenSSL](https://github.com/openssl/openssl), [LibreSSL](https://github.com/libressl-portable/portable), [wolfSSL](https://github.com/wolfSSL/wolfssl), and Windows CryptoAPI. For configuration details and tested versions, check [this page](docs/ssl.md).
+
+#### JSON Implementation
+
+There is no strict reliance on a specific JSON library in this context. Instead, the jwt-cpp utilizes a generic `jwt::basic_claim` that is templated based on type trait. This trait provides the semantic [JSON types](https://json-schema.org/understanding-json-schema/reference/type.html) for values, objects, arrays, strings, numbers, integers, and booleans, along with methods to seamlessly translate between them.
+
+This design offers flexibility in choosing the JSON library that best suits your needs. To leverage one of the provided JSON traits, refer to [docs/traits.md](docs/traits.md#selecting-a-json-library) for detailed guidance.
+
+##### Providing your own JSON Traits
 
 ```cpp
-auto token = jwt::create()
-    .set_issuer("auth0")
-    .set_issued_at(std::chrono::system_clock::now())
-    .set_expires_at(std::chrono::system_clock::now() + std::chrono::seconds{3600})
-    .sign(jwt::algorithm::hs256{"secret"});
+jwt::basic_claim<my_favorite_json_library_traits> claim(json::object({{"json", true},{"example", 0}}));
 ```
 
-> To see more examples working with RSA public and private keys, visit our [examples](https://github.com/Thalhammer/jwt-cpp/tree/master/example)!
+To learn how to writes a trait's implementation, checkout the [these instructions](docs/traits.md#providing-your-own-json-traits)
 
-### Providing your own JSON Traits
+#### Base64 Options
 
-There are several key items that need to be provided to a `jwt::basic_claim` in order for it to be interoptable with you JSON library of choice.
-
-* type specifications
-* conversion from generic "value type" to a specific type
-* serialization and parsing
-
-If ever you are not sure, the traits are heavily checked against static asserts to make sure you provide everything that's required.
-
-> :warning: Not all JSON libraries are a like, you may need to extent certain types such that it can be used by jwt-cpp. See this [example](https://github.com/Thalhammer/jwt-cpp/blob/ac3de9e69bc698a464dacb256a1b50512843f092/tests/jsoncons/JsonconsTest.cpp).
-
-```cpp
-struct my_favorite_json_library_traits {
-    // Type Specifications
-    using value_type = json; // The generic "value type" implementation, most libraries have one
-    using object_type = json::object_t; // The "map type" string to value
-    using array_type = json::array_t; // The "list type" array of values
-    using string_type = std::string; // The "list of chars", must be a narrow char
-    using number_type = double; // The "percision type"
-    using integer_type = int64_t; // The "integral type"
-    using boolean_type = bool; // The "boolean type"
-
-    // Translation between the implementation notion of type, to the jwt::json::type equivilant
-    static jwt::json::type get_type(const value_type &val) {
-        using jwt::json::type;
-
-        if (val.type() == json::value_t::object)
-            return type::object;
-        if (val.type() == json::value_t::array)
-            return type::array;
-        if (val.type() == json::value_t::string)
-            return type::string;
-        if (val.type() == json::value_t::number_float)
-            return type::number;
-        if (val.type() == json::value_t::number_integer)
-            return type::integer;
-        if (val.type() == json::value_t::boolean)
-            return type::boolean;
-
-        throw std::logic_error("invalid type");
-    }
-
-    // Conversion from generic value to specific type
-    static object_type as_object(const value_type &val);
-    static array_type as_array(const value_type &val);
-    static string_type as_string(const value_type &val);
-    static number_type as_number(const value_type &val);
-    static integer_type as_int(const value_type &val);
-    static boolean_type as_bool(const value_type &val);
-
-    // serilization and parsing
-    static bool parse(value_type &val, string_type str);
-    static string_type serialize(const value_type &val); // with no extra whitespace, padding or indentation
-};
-```
+With regard to the base64 specifications for JWTs, this library includes `base.h` encompassing all necessary variants. While the library itself offers a proficient base64 implementation, it's worth noting that base64 implementations are widely available, exhibiting diverse performance levels. If you prefer to use your own base64 implementation, you have the option to define `JWT_DISABLE_BASE64` to exclude the jwt-cpp implementation.
 
 ## Contributing
 
-If you have an improvement or found a bug feel free to [open an issue](https://github.com/Thalhammer/jwt-cpp/issues/new) or add the change and create a pull request. If you file a bug please make sure to include as much information about your environment (compiler version, etc.) as possible to help reproduce the issue. If you add a new feature please make sure to also include test cases for it.
+If you have suggestions for improvement or if you've identified a bug, please don't hesitate to [open an issue](https://github.com/Thalhammer/jwt-cpp/issues/new) or contribute by creating a pull request. When reporting a bug, provide comprehensive details about your environment, including compiler version and other relevant information, to facilitate issue reproduction. Additionally, if you're introducing a new feature, ensure that you include corresponding test cases to validate its functionality.
 
-## Dependencies
+### Dependencies
 
 In order to use jwt-cpp you need the following tools.
 
@@ -195,22 +142,8 @@ In order to build the test cases you also need
 
 ## Troubleshooting
 
-### Expired tokens
+See the [FAQs](docs/faqs.md) for tips.
 
-If you are generating tokens that seem to immediately expire, you are likely not using UTC. Specifically,
-if you use `get_time` to get the current time, it likely uses localtime, while this library uses UTC,
-which may be why your token is immediately expiring. Please see example above on the right way to use current time.
+## Conference Coverage
 
-### Missing \_HMAC and \_EVP_sha256 symbols on Mac
-
-There seems to exists a problem with the included openssl library of MacOS. Make sure you link to one provided by brew.
-See [here](https://github.com/Thalhammer/jwt-cpp/issues/6) for more details.
-
-### Building on windows fails with syntax errors
-
-The header `<Windows.h>`, which is often included in windowsprojects, defines macros for MIN and MAX which screw up std::numeric_limits.
-See [here](https://github.com/Thalhammer/jwt-cpp/issues/5) for more details. To fix this do one of the following things:
-
-* define NOMINMAX, which suppresses this behaviour
-* include this library before you include windows.h
-* place `#undef max` and `#undef min` before you include this library
+[![CppCon](https://img.youtube.com/vi/Oq4NW5idmiI/0.jpg)](https://www.youtube.com/watch?v=Oq4NW5idmiI)

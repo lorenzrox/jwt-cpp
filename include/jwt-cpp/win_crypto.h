@@ -154,7 +154,7 @@ namespace jwt {
 					}
 				}
 
-				bool computeHash(const std::string& data, std::string& result) {
+				bool computeHash(std::string& result) {
 					result.clear();
 
 					DWORD dwDataLen = 0;
@@ -659,13 +659,17 @@ namespace jwt {
 						return {};
 					}
 
-					std::string res;
-					if (!hash.computeHash(data, res)) {
-						ec = error::signature_generation_error::hmac_failed;
+					if (data.size() > MAXDWORD || !CryptHashData(hash.get(),
+						reinterpret_cast<const BYTE*>(data.data()), static_cast<DWORD>(data.size()), 0)) {
+						ec = error::signature_generation_error::signupdate_failed;
 						return {};
 					}
 
-					helper::swap_buffer(reinterpret_cast<PBYTE>(&res[0]), res.size());
+					std::string res;
+					if (!hash.computeHash(res)) {
+						ec = error::signature_generation_error::hmac_failed;
+						return {};
+					}
 
 					return res;
 				}

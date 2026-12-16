@@ -306,9 +306,16 @@ $RECYCLE.BIN/
 test
 *.o
 *.o.d
-.vscode
 
-docs
+# IDE-specific files
+.vscode/
+.vscode/!extensions.json # Allow to provide recommended extensions
+
+# ClangD cache files
+.cache
 
 build/*
-/out/build/x64-Debug
+package-lock.json
+
+CMakeUserPresets.json
+cmake/FindLibreSSL.cmake

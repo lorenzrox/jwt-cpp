@@ -1,0 +1,14 @@
+name: Install open-source-parsers/jsoncpp
+description: Install open-source-parsers/jsoncpp for building test application
+inputs:
+  version:
+    description: The desired open-source-parsers/jsoncpp version to install
+    required: false
+    default: "1.9.8"
+runs:
+  using: composite
+  steps:
+    - run: '"$GITHUB_ACTION_PATH/install-jsoncpp.sh" "$VERSION" --prefix "$RUNNER_TEMP/jwt-cpp-deps" --jobs "$(nproc)"'
+      shell: bash
+      env:
+        VERSION: ${{ inputs.version }}
