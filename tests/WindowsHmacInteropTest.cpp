@@ -76,3 +76,12 @@ TEST(WindowsHmacInteropTest, Hs256MatchesBcryptAndRejectsTamperedSignature) {
 	jwt::verify().allow_algorithm(jwt::algorithm::hs256(key)).verify(tampered_token, error);
 	EXPECT_EQ(std::error_code(jwt::error::signature_verification_error::invalid_signature), error);
 }
+
+TEST(WindowsRsaTest, RejectsMissingKey) {
+	try {
+		jwt::crypto::algorithm::rs256 algorithm("");
+		FAIL() << "Expected an exception for a missing RSA key";
+	} catch (const jwt::error::rsa_exception& error) {
+		EXPECT_EQ(std::error_code(jwt::error::rsa_error::no_key_provided), error.code());
+	}
+}

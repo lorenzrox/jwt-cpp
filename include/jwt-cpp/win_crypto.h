@@ -732,7 +732,7 @@ namespace jwt {
 					} else if (!public_key.empty()) {
 						pkey = helper::load_public_key_from_string(public_key, public_key_password);
 					} else {
-						throw new rsa_exception(error::rsa_error::no_key_provided);
+						throw error::rsa_exception(error::rsa_error::no_key_provided);
 					}
 				}
 
